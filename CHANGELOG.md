@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3a1](https://github.com/OpenVoiceOS/ovos-ww-plugin-precise-onnx/tree/0.1.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ww-plugin-precise-onnx/compare/0.1.2a1...0.1.3a1)
+
+**Merged pull requests:**
+
+- fix: accept ovos-plugin-manager 3 [\#28](https://github.com/OpenVoiceOS/ovos-ww-plugin-precise-onnx/pull/28) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.2a1](https://github.com/OpenVoiceOS/ovos-ww-plugin-precise-onnx/tree/0.1.2a1) (2026-09-26)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ww-plugin-precise-onnx/compare/0.1.1a9...0.1.2a1)
