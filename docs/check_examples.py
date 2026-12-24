@@ -7,12 +7,8 @@ import json
 import math
 import re
 import sys
+import tomllib
 from pathlib import Path
-
-try:
-    import tomllib
-except ImportError:  # Python < 3.11
-    tomllib = None
 
 ROOT = Path(__file__).resolve().parent.parent
 FAILURES = []
@@ -88,11 +84,7 @@ check("README default model in models.md", keys["model"] in read("docs/models.md
 
 # entry point and configuration blocks
 pyproject = read("pyproject.toml")
-if tomllib:
-    project = tomllib.loads(pyproject)["project"]
-    entry_points = list(project["entry-points"]["opm.wake_word"])
-else:
-    entry_points = re.findall(r'opm\.wake_word"\]\n([\w-]+) =', pyproject)
+entry_points = list(tomllib.loads(pyproject)["project"]["entry-points"]["opm.wake_word"])
 for page in ("README.md", "docs/models.md"):
     for block in re.findall(r"```json\n(.*?)```", read(page), re.S):
         for name, entry in json.loads(block)["hotwords"].items():
@@ -142,9 +134,9 @@ signature = ", ".join(
     f'{a.arg}={json.dumps(ast.literal_eval(d)) if ast.literal_eval(d) is not None else None}'
     for a, d in zip(args, init.args.defaults))
 check("python.md signature", f"PreciseOnnxHotwordPlugin({signature})" in python_page, True)
-public = {n for n in plugin if not n.startswith("_")}
-check("python.md methods", sorted(r[0].split("(")[0] for r in rows("docs/python.md", "Method")),
-      sorted(public))
+public = [f"{n}({', '.join(a.arg for a in f.args.args if a.arg != 'self')})"
+          for n, f in plugin.items() if not n.startswith("_")]
+check("python.md methods", sorted(r[0] for r in rows("docs/python.md", "Method")), sorted(public))
 sources = plugin_source + read("ovos_ww_plugin_precise_onnx/inference.py")
 for message in ("Model not found", "Invalid onnx model input_shape"):
     check(f"python.md error {message}", message in python_page and message in sources, True)
