@@ -94,6 +94,8 @@ for page in ("README.md", "docs/models.md"):
             for key in ("sensitivity", "trigger_level"):
                 if key in entry:
                     check(f"{page} {name} {key}", entry[key], keys[key])
+            if page == "README.md":
+                check(f"{page} {name} model", entry.get("model"), keys["model"])
 
 # model input
 rate = argument_default(engine["__init__"], "sample_rate")

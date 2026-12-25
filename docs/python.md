@@ -23,7 +23,9 @@ from ovos_ww_plugin_precise_onnx import PreciseOnnxHotwordPlugin
 With no `config`, or an empty one, the plugin reads `hotwords.<key_phrase in lower case>` from the OpenVoiceOS configuration.
 A key that is absent has its default.
 
-`key_phrase` does not select a model. See [Models](models.md).
+When you pass a `config` with at least one key, `key_phrase` has no effect on the model.
+With no `config`, or an empty one, the plugin uses the `model` of the `hotwords` entry that `key_phrase` names, if that entry has one.
+See [Models](models.md).
 
 ## Methods
 

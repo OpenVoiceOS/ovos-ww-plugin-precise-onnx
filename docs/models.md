@@ -32,7 +32,11 @@ The value is a path to a local file or a URL.
 
 - A value that starts with `http` is a URL. The plugin downloads the file.
 - Any other value is a path. The plugin expands `~`.
-- The name of the `hotwords` entry does not select a model. An entry with no `model` key uses the `hey_mycroft` model.
+
+When the merged configuration of the entry has no `model` key, the plugin uses the `hey_mycroft` ONNX model.
+OpenVoiceOS merges your entry with a default entry of the same name, if there is one.
+Always set `model` in a `hey_mycroft` entry.
+The default entry can name a `.tflite` file, which this plugin cannot load.
 
 ## Downloads
 

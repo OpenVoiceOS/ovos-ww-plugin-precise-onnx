@@ -34,6 +34,7 @@ Add the plugin to the `hotwords` section of `mycroft.conf`.
   "hotwords": {
     "hey_mycroft": {
       "module": "ovos-ww-plugin-precise-onnx",
+      "model": "https://github.com/OpenVoiceOS/precise-lite-models/raw/master/wakewords/en/hey_mycroft.onnx",
       "trigger_level": 3,
       "sensitivity": 0.5,
       "listen": true
@@ -43,6 +44,8 @@ Add the plugin to the `hotwords` section of `mycroft.conf`.
 ```
 
 The listener reads `listen`: `true` makes a detection start a voice command.
+Keep `model` in the `hey_mycroft` entry.
+OpenVoiceOS merges the entry with its default configuration, which can name a `.tflite` model that this plugin cannot load.
 The plugin reads these keys:
 
 | Key | Default | Effect |
